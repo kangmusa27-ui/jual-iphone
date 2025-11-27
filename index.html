@@ -1,0 +1,1246 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>iPhone 15 Pro Max | Revolusi Desain Titanium</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Reset dan Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'SF Pro Display', -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+        
+        :root {
+            --primary-color: #0071e3;
+            --primary-dark: #0056b3;
+            --text-dark: #1d1d1f;
+            --text-light: #6e6e73;
+            --text-lighter: #86868b;
+            --bg-light: #f5f5f7;
+            --bg-white: #ffffff;
+            --gradient-dark: linear-gradient(135deg, #000 0%, #1d1d1f 100%);
+            --gradient-blue: linear-gradient(135deg, #0071e3 0%, #5e9ce6 100%);
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            --shadow-large: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header */
+        header {
+            background-color: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(20px);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            padding: 15px 0;
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+        }
+        
+        header.scrolled {
+            padding: 10px 0;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 26px;
+            font-weight: 700;
+            color: var(--text-dark);
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo span {
+            color: var(--primary-color);
+            margin-left: 5px;
+        }
+        
+        .logo i {
+            margin-right: 8px;
+            font-size: 22px;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 30px;
+            position: relative;
+        }
+        
+        nav ul li a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 500;
+            transition: color 0.3s;
+            padding: 5px 0;
+        }
+        
+        nav ul li a:after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: 0;
+            left: 0;
+            background-color: var(--primary-color);
+            transition: width 0.3s ease;
+        }
+        
+        nav ul li a:hover {
+            color: var(--primary-color);
+        }
+        
+        nav ul li a:hover:after {
+            width: 100%;
+        }
+        
+        .cta-button {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 12px 25px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            box-shadow: 0 4px 15px rgba(0, 113, 227, 0.3);
+        }
+        
+        .cta-button:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 113, 227, 0.4);
+        }
+        
+        .cta-button i {
+            margin-left: 8px;
+            font-size: 14px;
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: var(--gradient-dark);
+            color: white;
+            padding: 180px 0 120px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 50% 50%, rgba(120, 119, 198, 0.1) 0%, rgba(0, 0, 0, 0) 70%);
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+        
+        .hero h1 {
+            font-size: 64px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            letter-spacing: -1px;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeUp 1s ease 0.2s forwards;
+        }
+        
+        .hero h2 {
+            font-size: 32px;
+            font-weight: 400;
+            margin-bottom: 20px;
+            color: #a1a1a6;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeUp 1s ease 0.4s forwards;
+        }
+        
+        .hero p {
+            font-size: 21px;
+            max-width: 600px;
+            margin: 0 auto 40px;
+            color: #d2d2d7;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeUp 1s ease 0.6s forwards;
+        }
+        
+        .hero-buttons {
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeUp 1s ease 0.8s forwards;
+        }
+        
+        /* iPhone Slider */
+        .iphone-slider {
+            max-width: 900px;
+            margin: 70px auto 0;
+            position: relative;
+            z-index: 2;
+            opacity: 0;
+            transform: translateY(50px);
+            animation: fadeUp 1s ease 1s forwards;
+        }
+        
+        .slider-container {
+            position: relative;
+            overflow: hidden;
+            border-radius: 30px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+        
+        .slider {
+            display: flex;
+            transition: transform 0.5s ease-in-out;
+        }
+        
+        .slide {
+            min-width: 100%;
+            position: relative;
+        }
+        
+        .slide img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+        
+        .slide-info {
+            position: absolute;
+            bottom: 30px;
+            left: 0;
+            width: 100%;
+            text-align: center;
+            color: white;
+        }
+        
+        .slide-info h3 {
+            font-size: 28px;
+            font-weight: 600;
+            margin-bottom: 10px;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+        }
+        
+        .slide-info p {
+            font-size: 18px;
+            opacity: 0.9;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+        }
+        
+        .slider-controls {
+            display: flex;
+            justify-content: center;
+            margin-top: 30px;
+            gap: 15px;
+        }
+        
+        .slider-btn {
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            color: white;
+            font-size: 18px;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(10px);
+        }
+        
+        .slider-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: scale(1.1);
+        }
+        
+        .slider-dots {
+            display: flex;
+            justify-content: center;
+            margin-top: 20px;
+            gap: 10px;
+        }
+        
+        .dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.4);
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .dot.active {
+            background: white;
+            transform: scale(1.2);
+        }
+        
+        /* Features Section */
+        .features {
+            padding: 120px 0;
+            background-color: var(--bg-white);
+            position: relative;
+        }
+        
+        .section-title {
+            text-align: center;
+            font-size: 48px;
+            font-weight: 700;
+            margin-bottom: 70px;
+            letter-spacing: -0.5px;
+            position: relative;
+        }
+        
+        .section-title:after {
+            content: '';
+            position: absolute;
+            width: 80px;
+            height: 4px;
+            background: var(--gradient-blue);
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 2px;
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 40px;
+        }
+        
+        .feature-card {
+            text-align: center;
+            padding: 40px 30px;
+            border-radius: 20px;
+            background-color: var(--bg-light);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .feature-card:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: var(--gradient-blue);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.4s ease;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-15px);
+            box-shadow: var(--shadow-large);
+        }
+        
+        .feature-card:hover:before {
+            transform: scaleX(1);
+        }
+        
+        .feature-icon {
+            font-size: 54px;
+            margin-bottom: 25px;
+            color: var(--primary-color);
+            display: inline-block;
+            transition: transform 0.3s ease;
+        }
+        
+        .feature-card:hover .feature-icon {
+            transform: scale(1.1);
+        }
+        
+        .feature-card h3 {
+            font-size: 26px;
+            margin-bottom: 18px;
+            font-weight: 600;
+        }
+        
+        .feature-card p {
+            color: var(--text-light);
+        }
+        
+        /* Design Section */
+        .design {
+            padding: 120px 0;
+            background-color: var(--bg-light);
+            position: relative;
+        }
+        
+        .design-content {
+            display: flex;
+            align-items: center;
+            gap: 80px;
+        }
+        
+        .design-text {
+            flex: 1;
+        }
+        
+        .design-text h2 {
+            font-size: 48px;
+            font-weight: 700;
+            margin-bottom: 25px;
+            letter-spacing: -0.5px;
+        }
+        
+        .design-text p {
+            font-size: 21px;
+            color: var(--text-light);
+            margin-bottom: 35px;
+        }
+        
+        .design-image {
+            flex: 1;
+            text-align: center;
+            position: relative;
+        }
+        
+        .design-image img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 24px;
+            box-shadow: var(--shadow-large);
+            transition: transform 0.5s ease;
+        }
+        
+        .design-image:hover img {
+            transform: scale(1.03);
+        }
+        
+        .floating-elements {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+        }
+        
+        .floating-element {
+            position: absolute;
+            background: var(--gradient-blue);
+            border-radius: 50%;
+            opacity: 0.1;
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        .floating-element:nth-child(1) {
+            width: 80px;
+            height: 80px;
+            top: 10%;
+            left: 5%;
+            animation-delay: 0s;
+        }
+        
+        .floating-element:nth-child(2) {
+            width: 60px;
+            height: 60px;
+            top: 70%;
+            left: 10%;
+            animation-delay: 2s;
+        }
+        
+        .floating-element:nth-child(3) {
+            width: 40px;
+            height: 40px;
+            top: 30%;
+            right: 5%;
+            animation-delay: 4s;
+        }
+        
+        /* Pricing Section */
+        .pricing {
+            padding: 120px 0;
+            background-color: var(--bg-white);
+            text-align: center;
+            position: relative;
+        }
+        
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 40px;
+            margin-top: 60px;
+        }
+        
+        .pricing-card {
+            background-color: var(--bg-white);
+            border-radius: 20px;
+            padding: 50px 30px;
+            box-shadow: var(--shadow);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .pricing-card:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: var(--gradient-blue);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.4s ease;
+        }
+        
+        .pricing-card:hover {
+            transform: translateY(-15px);
+            box-shadow: var(--shadow-large);
+        }
+        
+        .pricing-card:hover:before {
+            transform: scaleX(1);
+        }
+        
+        .pricing-card.popular {
+            transform: scale(1.05);
+            border: 2px solid var(--primary-color);
+        }
+        
+        .pricing-card.popular:hover {
+            transform: scale(1.05) translateY(-15px);
+        }
+        
+        .popular-tag {
+            position: absolute;
+            top: 20px;
+            right: -30px;
+            background: var(--primary-color);
+            color: white;
+            padding: 5px 40px;
+            transform: rotate(45deg);
+            font-size: 14px;
+            font-weight: 600;
+        }
+        
+        .pricing-card h3 {
+            font-size: 26px;
+            margin-bottom: 25px;
+            font-weight: 600;
+        }
+        
+        .price {
+            font-size: 56px;
+            font-weight: 700;
+            margin-bottom: 35px;
+            color: var(--text-dark);
+        }
+        
+        .price span {
+            font-size: 18px;
+            color: var(--text-light);
+            font-weight: 400;
+        }
+        
+        .pricing-features {
+            list-style: none;
+            margin-bottom: 40px;
+            text-align: left;
+        }
+        
+        .pricing-features li {
+            margin-bottom: 18px;
+            padding-left: 30px;
+            position: relative;
+        }
+        
+        .pricing-features li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: var(--primary-color);
+            font-weight: bold;
+            font-size: 18px;
+        }
+        
+        /* CTA Section */
+        .cta-section {
+            padding: 140px 0;
+            background: var(--gradient-dark);
+            color: white;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .cta-section:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 70% 20%, rgba(120, 119, 198, 0.1) 0%, rgba(0, 0, 0, 0) 70%);
+        }
+        
+        .cta-content {
+            position: relative;
+            z-index: 2;
+        }
+        
+        .cta-section h2 {
+            font-size: 56px;
+            font-weight: 700;
+            margin-bottom: 25px;
+            letter-spacing: -0.5px;
+        }
+        
+        .cta-section p {
+            font-size: 21px;
+            max-width: 600px;
+            margin: 0 auto 50px;
+            color: #d2d2d7;
+        }
+        
+        .cta-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            flex-wrap: wrap;
+        }
+        
+        .cta-button-primary {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 18px 35px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 18px;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            box-shadow: 0 4px 15px rgba(0, 113, 227, 0.3);
+        }
+        
+        .cta-button-primary:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0, 113, 227, 0.4);
+        }
+        
+        .cta-button-primary i {
+            margin-left: 10px;
+            font-size: 16px;
+        }
+        
+        .cta-button-secondary {
+            background-color: transparent;
+            color: white;
+            padding: 18px 35px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 18px;
+            border: 2px solid #424245;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+        }
+        
+        .cta-button-secondary:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+            transform: translateY(-3px);
+        }
+        
+        .cta-button-secondary i {
+            margin-right: 10px;
+            font-size: 16px;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--bg-light);
+            padding: 70px 0 40px;
+            color: var(--text-light);
+        }
+        
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            margin-bottom: 40px;
+        }
+        
+        .footer-column {
+            flex: 1;
+            min-width: 200px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-column h4 {
+            color: var(--text-dark);
+            margin-bottom: 25px;
+            font-weight: 600;
+            font-size: 18px;
+        }
+        
+        .footer-column ul {
+            list-style: none;
+        }
+        
+        .footer-column ul li {
+            margin-bottom: 12px;
+        }
+        
+        .footer-column ul li a {
+            text-decoration: none;
+            color: var(--text-light);
+            transition: color 0.3s;
+        }
+        
+        .footer-column ul li a:hover {
+            color: var(--primary-color);
+        }
+        
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .social-icons a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: var(--bg-white);
+            border-radius: 50%;
+            color: var(--text-dark);
+            text-decoration: none;
+            transition: all 0.3s;
+            box-shadow: var(--shadow);
+        }
+        
+        .social-icons a:hover {
+            background-color: var(--primary-color);
+            color: white;
+            transform: translateY(-3px);
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 40px;
+            border-top: 1px solid #d2d2d7;
+        }
+        
+        /* Animations */
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes float {
+            0% {
+                transform: translateY(0) rotate(0deg);
+            }
+            50% {
+                transform: translateY(-20px) rotate(10deg);
+            }
+            100% {
+                transform: translateY(0) rotate(0deg);
+            }
+        }
+        
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .hero h1 {
+                font-size: 52px;
+            }
+            
+            .design-content {
+                gap: 50px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .hero {
+                padding: 150px 0 80px;
+            }
+            
+            .hero h1 {
+                font-size: 42px;
+            }
+            
+            .hero h2 {
+                font-size: 26px;
+            }
+            
+            .section-title {
+                font-size: 38px;
+            }
+            
+            .design-content {
+                flex-direction: column;
+            }
+            
+            .pricing-card.popular {
+                transform: scale(1);
+            }
+            
+            .pricing-card.popular:hover {
+                transform: translateY(-15px);
+            }
+            
+            nav ul {
+                display: none;
+            }
+            
+            .mobile-menu {
+                display: block;
+            }
+            
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .cta-button-primary, .cta-button-secondary {
+                width: 100%;
+                max-width: 300px;
+                justify-content: center;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 36px;
+            }
+            
+            .section-title {
+                font-size: 32px;
+            }
+            
+            .features-grid, .pricing-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .slide-info h3 {
+                font-size: 22px;
+            }
+            
+            .slide-info p {
+                font-size: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header id="header">
+        <div class="container header-content">
+            <div class="logo">
+                <i class="fab fa-apple"></i>i<span>15</span> Pro Max
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#features">Fitur</a></li>
+                    <li><a href="#design">Desain</a></li>
+                    <li><a href="#pricing">Harga</a></li>
+                </ul>
+            </nav>
+            <a href="#cta" class="cta-button">Beli Sekarang <i class="fas fa-arrow-right"></i></a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container hero-content">
+            <h1>iPhone 15 Pro Max</h1>
+            <h2>Revolusi Desain Titanium</h2>
+            <p>Material titanium aerospace terkuat yang pernah ada di iPhone. Chip A17 Pro yang paling canggih. Tombol Aksi yang dapat disesuaikan.</p>
+            <div class="hero-buttons">
+                <a href="#cta" class="cta-button">Pesan Sekarang <i class="fas fa-arrow-right"></i></a>
+            </div>
+            
+            <!-- iPhone Slider -->
+            <div class="iphone-slider">
+                <div class="slider-container">
+                    <div class="slider">
+                        <div class="slide">
+                            <img src="https://store.storeimages.cdn-apple.com/8756/as-images.apple.com/is/iphone-15-pro-finish-select-202309-6-7inch-naturaltitanium?wid=5120&hei=2880&fmt=p-jpg&qlt=80&.v=1692846359318" alt="iPhone 15 Pro Max Natural Titanium">
+                            <div class="slide-info">
+                                <h3>Natural Titanium</h3>
+                                <p>Elegansi titanium alami dengan sentuhan premium</p>
+                            </div>
+                        </div>
+                        <div class="slide">
+                            <img src="https://store.storeimages.cdn-apple.com/8756/as-images.apple.com/is/iphone-15-pro-finish-select-202309-6-7inch-bluetitanium?wid=5120&hei=2880&fmt=p-jpg&qlt=80&.v=1692846359318" alt="iPhone 15 Pro Max Blue Titanium">
+                            <div class="slide-info">
+                                <h3>Blue Titanium</h3>
+                                <p>Warna biru yang elegan dengan kesan modern</p>
+                            </div>
+                        </div>
+                        <div class="slide">
+                            <img src="https://store.storeimages.cdn-apple.com/8756/as-images.apple.com/is/iphone-15-pro-finish-select-202309-6-7inch-blacktitanium?wid=5120&hei=2880&fmt=p-jpg&qlt=80&.v=1692846359318" alt="iPhone 15 Pro Max Black Titanium">
+                            <div class="slide-info">
+                                <h3>Black Titanium</h3>
+                                <p>Klasik dan misterius dengan lapisan tahan gores</p>
+                            </div>
+                        </div>
+                        <div class="slide">
+                            <img src="https://store.storeimages.cdn-apple.com/8756/as-images.apple.com/is/iphone-15-pro-finish-select-202309-6-7inch-whitetitanium?wid=5120&hei=2880&fmt=p-jpg&qlt=80&.v=1692846359318" alt="iPhone 15 Pro Max White Titanium">
+                            <div class="slide-info">
+                                <h3>White Titanium</h3>
+                                <p>Bersih dan cerah dengan tampilan yang timeless</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="slider-controls">
+                    <button class="slider-btn prev-btn">
+                        <i class="fas fa-chevron-left"></i>
+                    </button>
+                    <button class="slider-btn next-btn">
+                        <i class="fas fa-chevron-right"></i>
+                    </button>
+                </div>
+                
+                <div class="slider-dots">
+                    <div class="dot active" data-slide="0"></div>
+                    <div class="dot" data-slide="1"></div>
+                    <div class="dot" data-slide="2"></div>
+                    <div class="dot" data-slide="3"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features" id="features">
+        <div class="container">
+            <h2 class="section-title">Fitur Inovatif</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-rocket"></i></div>
+                    <h3>Chip A17 Pro</h3>
+                    <p>Chip smartphone paling cepat dan efisien yang pernah ada. Memberikan performa gaming console di genggaman Anda.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-camera"></i></div>
+                    <h3>Sistem Kamera Pro</h3>
+                    <p>Kamera 48MP dengan lensa telefoto 5x. Ambil foto dengan detail luar biasa bahkan dalam kondisi cahaya rendah.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-bolt"></i></div>
+                    <h3>USB-C</h3>
+                    <p>Transfer data super cepat hingga 20x lebih cepat dari USB 2. Mendukung pengisian daya dan aksesori eksternal.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-battery-full"></i></div>
+                    <h3>Baterai Tahan Lama</h3>
+                    <p>Baterai sepanjang hari yang memungkinkan Anda melakukan lebih banyak hal tanpa perlu khawatir kehabisan daya.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-shield-alt"></i></div>
+                    <h3>Titanium Aerospace</h3>
+                    <p>Material titanium berkekuatan tinggi yang membuat iPhone 15 Pro Max menjadi yang terkuat dan teringan.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-tint"></i></div>
+                    <h3>Tahan Air</h3>
+                    <p>Bertahan lebih dalam dan lebih lama dengan ketahanan air IP68 (hingga 6 meter selama 30 menit).</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Design Section -->
+    <section class="design" id="design">
+        <div class="container">
+            <div class="design-content">
+                <div class="design-text">
+                    <h2>Desain Titanium yang Revolusioner</h2>
+                    <p>iPhone 15 Pro Max menggunakan titanium aerospace berkekuatan tinggi — paduan yang sama yang digunakan oleh pesawat ruang angkasa. Ini adalah material terkuat yang pernah ada di iPhone, namun teringan.</p>
+                    <p>Desain baru dengan tepi yang melengkung dan tombol aksi yang dapat disesuaikan untuk pengalaman pengguna yang lebih personal.</p>
+                    <a href="#pricing" class="cta-button">Lihat Harga <i class="fas fa-tags"></i></a>
+                </div>
+                <div class="design-image">
+                    <img src="c:\Users\terminator\Downloads\titanium.png" alt="Desain iPhone 15 Pro Max">
+                    <div class="floating-elements">
+                        <div class="floating-element"></div>
+                        <div class="floating-element"></div>
+                        <div class="floating-element"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section class="pricing" id="pricing">
+        <div class="container">
+            <h2 class="section-title">Pilih Penyimpanan</h2>
+            <div class="pricing-grid">
+                <div class="pricing-card">
+                    <h3>256GB</h3>
+                    <div class="price">Rp 22.999.000<span></span></div>
+                    <ul class="pricing-features">
+                        <li>Cukup untuk 60.000 foto</li>
+                        <li>Ruang untuk aplikasi favorit</li>
+                        <li>Penyimpanan file dan dokumen</li>
+                        <li>Backup iCloud 50GB selama 1 tahun</li>
+                    </ul>
+                    <a href="#cta" class="cta-button">Pilih</a>
+                </div>
+                <div class="pricing-card popular">
+                    <div class="popular-tag">TERPOPULER</div>
+                    <h3>512GB</h3>
+                    <div class="price">Rp 26.999.000<span></span></div>
+                    <ul class="pricing-features">
+                        <li>Cukup untuk 120.000 foto</li>
+                        <li>Ruang untuk koleksi musik</li>
+                        <li>Video berkualitas tinggi</li>
+                        <li>Backup iCloud 200GB selama 1 tahun</li>
+                    </ul>
+                    <a href="#cta" class="cta-button">Pilih</a>
+                </div>
+                <div class="pricing-card">
+                    <h3>1TB</h3>
+                    <div class="price">Rp 30.999.000<span></span></div>
+                    <ul class="pricing-features">
+                        <li>Cukup untuk 240.000 foto</li>
+                        <li>Perpustakaan film lengkap</li>
+                        <li>Koleksi game dan aplikasi</li>
+                        <li>Backup iCloud 2TB selama 1 tahun</li>
+                    </ul>
+                    <a href="#cta" class="cta-button">Pilih</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section" id="cta">
+        <div class="container cta-content">
+            <h2>iPhone 15 Pro Max</h2>
+            <p>Dapatkan iPhone paling canggih yang pernah ada. Pesan sekarang dan dapatkan pengiriman gratis serta AirPods gratis.</p>
+            <div class="cta-buttons">
+                <a href="#" class="cta-button-primary">Beli Sekarang <i class="fas fa-shopping-bag"></i></a>
+                <a href="#" class="cta-button-secondary"><i class="fas fa-play-circle"></i> Tonton Demo</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h4>Produk</h4>
+                    <ul>
+                        <li><a href="#">iPhone 15 Pro Max</a></li>
+                        <li><a href="#">iPhone 15 Pro</a></li>
+                        <li><a href="#">iPhone 15</a></li>
+                        <li><a href="#">Aksesori</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>Layanan</h4>
+                    <ul>
+                        <li><a href="#">Apple Music</a></li>
+                        <li><a href="#">iCloud</a></li>
+                        <li><a href="#">Apple Store</a></li>
+                        <li><a href="#">Dukungan</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>Tentang</h4>
+                    <ul>
+                        <li><a href="#">Tentang Kami</a></li>
+                        <li><a href="#">Karir</a></li>
+                        <li><a href="#">Berita</a></li>
+                        <li><a href="#">Kebijakan Privasi</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>Hubungi Kami</h4>
+                    <ul>
+                        <li><a href="#">Kontak</a></li>
+                        <li><a href="#">Lokasi Store</a></li>
+                        <li><a href="#">Bantuan Online</a></li>
+                    </ul>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 Apple Inc. Seluruh hak cipta dilindungi undang-undang.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Header scroll effect
+        window.addEventListener('scroll', function() {
+            const header = document.getElementById('header');
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+        
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // iPhone Slider
+        const slider = document.querySelector('.slider');
+        const slides = document.querySelectorAll('.slide');
+        const dots = document.querySelectorAll('.dot');
+        const prevBtn = document.querySelector('.prev-btn');
+        const nextBtn = document.querySelector('.next-btn');
+        
+        let currentSlide = 0;
+        const totalSlides = slides.length;
+        
+        // Initialize slider
+        function initSlider() {
+            updateSlider();
+            
+            // Auto slide every 5 seconds
+            setInterval(() => {
+                nextSlide();
+            }, 5000);
+        }
+        
+        // Update slider position and active dot
+        function updateSlider() {
+            slider.style.transform = `translateX(-${currentSlide * 100}%)`;
+            
+            // Update active dot
+            dots.forEach((dot, index) => {
+                dot.classList.toggle('active', index === currentSlide);
+            });
+        }
+        
+        // Next slide
+        function nextSlide() {
+            currentSlide = (currentSlide + 1) % totalSlides;
+            updateSlider();
+        }
+        
+        // Previous slide
+        function prevSlide() {
+            currentSlide = (currentSlide - 1 + totalSlides) % totalSlides;
+            updateSlider();
+        }
+        
+        // Go to specific slide
+        function goToSlide(slideIndex) {
+            currentSlide = slideIndex;
+            updateSlider();
+        }
+        
+        // Event listeners
+        prevBtn.addEventListener('click', prevSlide);
+        nextBtn.addEventListener('click', nextSlide);
+        
+        dots.forEach(dot => {
+            dot.addEventListener('click', function() {
+                const slideIndex = parseInt(this.getAttribute('data-slide'));
+                goToSlide(slideIndex);
+            });
+        });
+        
+        // Initialize slider
+        initSlider();
+        
+        // Add animation on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+        
+        // Observe elements for animation
+        document.querySelectorAll('.feature-card, .pricing-card').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
